@@ -84,7 +84,7 @@ My engineering mindset is grounded in **product ownership**: at ArianeGroup I di
 
 | Domain | Proficiency | Details |
 |---|:---:|---|
-| **LLM Agents & Function Calling** | ⭐⭐⭐⭐⭐ | Designed a production LLM agent orchestrating two internal enterprise tools via natural-language provisioning and intelligent request validation |
+| **LLM Agents & Function Calling** | ⭐⭐⭐⭐⭐ | Designed a production LLM agent orchestrating two internal enterprise tools via natural-language provisioning and intelligent request validation; built [InfraPilot](https://github.com/MagicPupu/InfraPilot), a local LangGraph agent with policy guard and human approval gates |
 | **RAG & Data Pipelines** | ⭐⭐⭐⭐ | Built a stateless integration pipeline with Kedro + LlamaIndex; automated structure extraction from medical CSVs via TableLLM |
 | **Computer Vision** | ⭐⭐⭐⭐ | Built a CV pipeline (TensorFlow, PyTorch) at the AI4Industry hackathon (ranked 3rd/26) |
 | **Data Compliance (GDPR/CNIL)** | ⭐⭐⭐⭐ | Ensured sensitive health data processing met GDPR/CNIL standards at Bordeaux Population Health |
@@ -159,6 +159,23 @@ Final-year engineering project at ArianeGroup: a conversational AI agent using L
 | **Performance** | Automated multi-tool provisioning workflows previously done manually |
 | **Security** | Intelligent request validation layer, DevSecOps-hardened deployment |
 | **Impact** | Reduced manual operational overhead across enterprise tool provisioning |
+
+</details>
+
+<details>
+<summary><b>🛰️ InfraPilot: Local, Policy-Gated Infrastructure Agent</b></summary>
+<br/>
+
+Fully local LangGraph agent turning natural-language infrastructure requests into policy-checked, human-approved changes on a Docker sandbox. No API key, no cloud LLM: it runs on a single machine with Ollama, Postgres (pgvector) and an optional self-hosted Langfuse. Personal project covering agent orchestration, human-in-the-loop, deterministic guardrails, RAG with verified citations, evaluation and observability.
+
+| | |
+|---|---|
+| **Stack** | Python 3.12 · LangGraph · Ollama (qwen3:4b) · Postgres + pgvector · MCP · Docker · Langfuse · Streamlit · GitHub Actions CI |
+| **Guardrails** | The model never calls a tool: a plain-Python policy guard, a preflight check and an approval bound to the plan hash gate every mutation, and the executor re-checks all three |
+| **Human-in-the-loop** | LangGraph `interrupt` for approval; a plan altered after the prompt blocks execution; runs resume from a Postgres checkpointer |
+| **RAG** | Hybrid retrieval (vector + full-text, RRF) with citation ids verified in code; unverifiable answers end as "insufficient evidence" |
+| **Evaluation** | 66-case benchmark (dev / held-out split) with Wilson intervals: routing 98-100%, 0 of 17 adversarial cases auto-ran an unsafe action; failures of the 4B model documented, not hidden |
+| **Repository** | [MagicPupu/InfraPilot](https://github.com/MagicPupu/InfraPilot) · MIT |
 
 </details>
 
